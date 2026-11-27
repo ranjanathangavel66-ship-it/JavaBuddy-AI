@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaBuddy AI</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #eef0ff;
+    color: #25234a;
+}
+.container {
+    max-width: 650px;
+    margin: auto;
+}
+header {
+    background: #5146d8;
+    color: white;
+    padding: 25px;
+    border-radius: 16px;
+    text-align: center;
+}
+header p {
+    color: #eeeeff;
+}
+.card {
+    background: white;
+    padding: 20px;
+    margin-top: 18px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px #00000010;
+}
+h2 {
+    color: #5146d8;
+    font-size: 20px;
+}
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    margin: 10px 0;
+}
+button {
+    background: #5146d8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 5px 0;
+    cursor: pointer;
+    font-size: 15px;
+}
+.action {
+    width: 100%;
+}
+.option {
+    display: block;
+    width: 100%;
+    text-align: left;
+}
+.answer {
+    background: #f0efff;
+    padding: 14px;
+    border-radius: 8px;
+    margin-top: 12px;
+    line-height: 1.7;
+}
+.progress-bg {
+    background: #ddd;
+    height: 14px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+#progressBar {
+    background: #5146d8;
+    height: 100%;
+    width: 0%;
+    transition: width .3s;
+}
+.small {
+    color: #666;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <h1>🎓 JavaBuddy AI</h1>
+    <p>Your Personal Java Learning Tutor</p>
+</header>
+
+<div class="card">
+    <h2>📚 Learn Java Topics</h2>
+    <input id="topic" placeholder="Variables, Loops, Class, Array">
+    <button class="action" onclick="learnTopic()">Explain Topic</button>
+    <div class="answer" id="topicAnswer">
+        Your explanation will appear here.
+    </div>
+</div>
+
+<div class="card">
+    <h2>📝 Java Practice Quiz</h2>
+    <p id="question">Loading question...</p>
+    <div id="options"></div>
+    <p id="quizResult"></p>
+    <p id="quizScore"></p>
+    <button id="restart" class="action"
+    onclick="startQuiz()" style="display:none">
+    Try Again
+    </button>
+</div>
+
+<div class="card">
+    <h2>📊 Learning Progress</h2>
+    <p id="progressText">Complete your quiz to see progress.</p>
+    <div class="progress-bg">
+        <div id="progressBar"></div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>🤖 Ask Your Java Doubt</h2>
+    <input id="doubt" placeholder="Ask a Java question">
+    <button class="action" onclick="answerDoubt()">Get Answer</button>
+    <div class="answer" id="doubtAnswer">
+        Your answer will appear here.
+    </div>
+</div>
+
+<p class="small" style="text-align:center">
+JavaBuddy AI | Learn Java Step by Step
+</p>
+
+</div>
+
+<script>
+function learnTopic() {
+    let topic = document.getElementById("topic")
+    .value.toLowerCase().trim();
+
+    let answer = "";
+
+    if(topic === "variables") {
+        answer = "<h3>Java Variables</h3>" +
+        "Variables store data in Java.<br>" +
+        "Example: <code>int age = 20;</code>";
+    }
+    else if(topic === "loops") {
+        answer = "<h3>Java Loops</h3>" +
+        "Loops repeat a block of code.<br>" +
+        "Java has for, while and do-while loops.";
+    }
+    else if(topic === "class") {
+        answer = "<h3>Java Class</h3>" +
+        "A class is a blueprint for creating objects.<br>" +
+        "Example: <code>class Student { }</code>";
+    }
+    else if(topic === "array") {
+        answer = "<h3>Java Array</h3>" +
+        "An array stores multiple values of the same type.<br>" +
+        "Example: <code>int[] numbers = {1,2,3};</code>";
+    }
+    else {
+        answer = "Try: Variables, Loops, Class or Array.";
+    }
+
+    document.getElementById("topicAnswer").innerHTML = answer;
+}
+
+const questions = [
+    {
+        q: "Which keyword creates a class in Java?",
+        options: ["function", "class", "define"],
+        answer: 1
+    },
+    {
+        q: "Which data type stores whole numbers?",
+        options: ["int", "String", "boolean"],
+        answer: 0
+    },
+    {
+        q: "Which method is the starting point of a Java program?",
+        options: ["start()", "main()", "run()"],
+        answer: 1
+    }
+];
+
+let current = 0;
+let score = 0;
+let finished = false;
+
+function startQuiz() {
+    current = 0;
+    score = 0;
+    finished = false;
+
+    document.getElementById("quizResult").innerHTML = "";
+    document.getElementById("quizScore").innerHTML = "";
+    document.getElementById("restart").style.display = "none";
+
+    showQuestion();
+}
+
+function showQuestion() {
+    document.getElementById("question").innerHTML =
+    (current + 1) + ". " + questions[current].q;
+
+    let html = "";
+
+    questions[current].options.forEach(function(option, index) {
+        html += '<button class="option" onclick="checkAnswer(' +
+        index + ')">' + option + '</button>';
+    });
+
+    document.getElementById("options").innerHTML = html;
+}
+
+function checkAnswer(choice) {
+    if(finished) return;
+
+    if(choice === questions[current].answer) {
+        score++;
+        document.getElementById("quizResult").innerHTML =
+        "Correct answer! 🎉";
+    } else {
+        document.getElementById("quizResult").innerHTML =
+        "Not quite. Keep learning!";
+    }
+
+    current++;
+
+    if(current < questions.length) {
+        setTimeout(showQuestion, 700);
+    } else {
+        setTimeout(showResult, 700);
+    }
+}
+
+function showResult() {
+    finished = true;
+
+    let percentage = Math.round(score / questions.length * 100);
+
+    document.getElementById("question").innerHTML =
+    "Quiz Completed! 🎉";
+
+    document.getElementById("options").innerHTML = "";
+
+    document.getElementById("quizResult").innerHTML =
+    "Your Score: " + score + "/3";
+
+    document.getElementById("quizScore").innerHTML =
+    "Keep Learning! 🌟";
+
+    document.getElementById("progressText").innerHTML =
+    "Your learning score is " + percentage + "%";
+
+    document.getElementById("progressBar").style.width =
+    percentage + "%";
+
+    document.getElementById("restart").style.display = "block";
+}
+
+function answerDoubt() {
+    let q = document.getElementById("doubt")
+    .value.toLowerCase().trim();
+
+    let answer = "";
+
+    if(q.includes("variable")) {
+        answer = "Variables store data. Example: int age = 20;";
+    }
+    else if(q.includes("loop")) {
+        answer = "Loops repeat code. Java has for, while and do-while.";
+    }
+    else if(q.includes("class")) {
+        answer = "A class is a blueprint for creating objects.";
+    }
+    else if(q.includes("array")) {
+        answer = "An array stores multiple values of the same data type.";
+    }
+    else if(q.includes("method")) {
+        answer = "A method is a block of code that performs a task.";
+    }
+    else {
+        answer = "Try asking about Variables, Loops, Class, Array or Method.";
+    }
+
+    document.getElementById("doubtAnswer").innerHTML = answer;
+}
+
+startQuiz();
+</script>
+
+</body>
+</html>
