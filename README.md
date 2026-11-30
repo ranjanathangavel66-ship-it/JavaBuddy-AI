@@ -28,6 +28,17 @@ How to Use
 5. Check your learning progress.
 6. Ask basic Java doubts.
 
+ Setup Instructions
+ 
+1. Open the GitHub repository.
+2. Download the project files or clone the repository.
+3. Open the project folder.
+4. Locate the "index.html" file.
+5. Open "index.html" in any modern web browser.
+6. The JavaBuddy AI website will start running.
+
+No additional software installation is required.
+
 Project Purpose
 
 The main goal is to make Java learning simple, interactive, and accessible for beginners.
